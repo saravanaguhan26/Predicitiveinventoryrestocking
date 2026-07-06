@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card shadow-sm rounded-4 p-4 mb-4">
+    <h3 class="fw-bold mb-3">Model Evaluation</h3>
+    <p><strong>Best Model:</strong> {{ metrics.best_model }}</p>
+    <div class="row g-3">
+        {% for model in metrics.models %}
+        <div class="col-md-6 col-lg-4">
+            <div class="border rounded-3 p-3">
+                <h6 class="fw-bold">{{ model.name }}</h6>
+                <p class="mb-1">Accuracy: {{ model.accuracy }}</p>
+                <p class="mb-1">Precision: {{ model.precision }}</p>
+                <p class="mb-1">Recall: {{ model.recall }}</p>
+                <p class="mb-1">F1: {{ model.f1_score }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm rounded-4 p-4">
+            <h5 class="fw-bold">Confusion Matrix</h5>
+            <img src="{{ confusion_matrix_path }}" class="img-fluid" alt="Confusion Matrix">
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm rounded-4 p-4">
+            <h5 class="fw-bold">ROC Curve</h5>
+            <img src="{{ roc_curve_path }}" class="img-fluid" alt="ROC Curve">
+        </div>
+    </div>
+</div>
+<div class="card shadow-sm rounded-4 p-4 mt-4">
+    <h5 class="fw-bold">Top Feature Importance</h5>
+    <ul>
+        {% for feature, importance in feature_importance.features %}
+        <li>{{ feature }}: {{ importance|round(4) }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

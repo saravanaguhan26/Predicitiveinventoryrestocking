@@ -1,0 +1,36 @@
+:root {
+    --primary: #2563eb;
+    --secondary: #0f172a;
+}
+body {
+    background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
+    color: #112240;
+    font-family: 'Segoe UI', sans-serif;
+}
+.login-body {
+    background: linear-gradient(135deg, #0f172a, #2563eb);
+}
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 24px;
+}
+.gradient-card {
+    color: white;
+    min-height: 130px;
+    transition: transform 0.3s ease;
+}
+.gradient-card:hover {
+    transform: translateY(-4px);
+}
+.gradient-card.blue { background: linear-gradient(135deg, #2563eb, #60a5fa); }
+.gradient-card.orange { background: linear-gradient(135deg, #f59e0b, #fb923c); }
+.gradient-card.green { background: linear-gradient(135deg, #10b981, #34d399); }
+.gradient-card.purple { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+.alert-item, .activity-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+.prediction-card {
+    border-left: 6px solid #2563eb;
+}

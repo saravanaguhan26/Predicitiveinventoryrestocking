@@ -1,0 +1,90 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card shadow-sm rounded-4 p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold">Inventory Management</h3>
+        <button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#productForm">Add / Update Product</button>
+    </div>
+    <div class="collapse {% if edit_product %}show{% endif %}" id="productForm">
+        <form method="post" class="row g-3">
+            <input type="hidden" name="product_id" value="{{ edit_product.id if edit_product else '' }}">
+            <div class="col-md-4"><label class="form-label">Product Name</label><input type="text" class="form-control" name="product_name" value="{{ edit_product.product_name if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Category</label><input type="text" class="form-control" name="category" value="{{ edit_product.category if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Supplier</label><input type="text" class="form-control" name="supplier" value="{{ edit_product.supplier if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Warehouse</label><input type="text" class="form-control" name="warehouse" value="{{ edit_product.warehouse if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Current Stock</label><input type="number" class="form-control" name="current_stock" value="{{ edit_product.current_stock if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Minimum Stock</label><input type="number" class="form-control" name="minimum_stock" value="{{ edit_product.minimum_stock if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Maximum Stock</label><input type="number" class="form-control" name="maximum_stock" value="{{ edit_product.maximum_stock if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Average Daily Sales</label><input type="number" class="form-control" name="average_daily_sales" value="{{ edit_product.average_daily_sales if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Weekly Sales</label><input type="number" class="form-control" name="weekly_sales" value="{{ edit_product.weekly_sales if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Monthly Sales</label><input type="number" class="form-control" name="monthly_sales" value="{{ edit_product.monthly_sales if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Lead Time Days</label><input type="number" class="form-control" name="lead_time_days" value="{{ edit_product.lead_time_days if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Supplier Rating</label><input type="number" class="form-control" name="supplier_rating" value="{{ edit_product.supplier_rating if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Purchase Cost</label><input type="number" class="form-control" name="purchase_cost" value="{{ edit_product.purchase_cost if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Selling Price</label><input type="number" class="form-control" name="selling_price" value="{{ edit_product.selling_price if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Profit Margin</label><input type="number" class="form-control" name="profit_margin" value="{{ edit_product.profit_margin if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Season</label><select class="form-select" name="season" required><option value="Spring" {% if edit_product and edit_product.season=='Spring' %}selected{% endif %}>Spring</option><option value="Summer" {% if edit_product and edit_product.season=='Summer' %}selected{% endif %}>Summer</option><option value="Autumn" {% if edit_product and edit_product.season=='Autumn' %}selected{% endif %}>Autumn</option><option value="Winter" {% if edit_product and edit_product.season=='Winter' %}selected{% endif %}>Winter</option></select></div>
+            <div class="col-md-4"><label class="form-label">Promotion</label><select class="form-select" name="promotion" required><option value="No" {% if edit_product and edit_product.promotion=='No' %}selected{% endif %}>No</option><option value="Yes" {% if edit_product and edit_product.promotion=='Yes' %}selected{% endif %}>Yes</option></select></div>
+            <div class="col-md-4"><label class="form-label">Demand Trend</label><select class="form-select" name="demand_trend" required><option value="Stable" {% if edit_product and edit_product.demand_trend=='Stable' %}selected{% endif %}>Stable</option><option value="Increasing" {% if edit_product and edit_product.demand_trend=='Increasing' %}selected{% endif %}>Increasing</option><option value="Declining" {% if edit_product and edit_product.demand_trend=='Declining' %}selected{% endif %}>Declining</option></select></div>
+            <div class="col-md-4"><label class="form-label">Unit</label><select class="form-select" name="unit" required><option value="PCS" {% if edit_product and edit_product.unit=='PCS' %}selected{% endif %}>PCS</option><option value="BOX" {% if edit_product and edit_product.unit=='BOX' %}selected{% endif %}>BOX</option><option value="KG" {% if edit_product and edit_product.unit=='KG' %}selected{% endif %}>KG</option><option value="LTR" {% if edit_product and edit_product.unit=='LTR' %}selected{% endif %}>LTR</option><option value="SET" {% if edit_product and edit_product.unit=='SET' %}selected{% endif %}>SET</option></select></div>
+            <div class="col-md-4"><label class="form-label">Customer Returns</label><input type="number" class="form-control" name="customer_returns" value="{{ edit_product.customer_returns if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Days Since Last Order</label><input type="number" class="form-control" name="days_since_last_order" value="{{ edit_product.days_since_last_order if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Inventory Turnover</label><input type="number" class="form-control" name="inventory_turnover" value="{{ edit_product.inventory_turnover if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Storage Cost</label><input type="number" class="form-control" name="storage_cost" value="{{ edit_product.storage_cost if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Expiry Days</label><input type="number" class="form-control" name="expiry_days" value="{{ edit_product.expiry_days if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Month</label><input type="number" class="form-control" name="month" value="{{ edit_product.month if edit_product else '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Breakdown Hours</label><input type="number" step="0.1" class="form-control" name="breakdown_hours" value="{{ edit_product.breakdown_hours if edit_product else '' }}"></div>
+            <div class="col-md-4"><label class="form-label">Maintenance Cost</label><input type="number" step="0.01" class="form-control" name="maintenance_cost" value="{{ edit_product.maintenance_cost if edit_product else '' }}"></div>
+            <div class="col-md-4"><label class="form-label">Reorder Point</label><input type="number" step="0.01" class="form-control" name="reorder_point" value="{{ edit_product.reorder_point if edit_product else '' }}"></div>
+            <div class="col-md-4"><label class="form-label">Service Level</label><input type="number" step="0.01" class="form-control" name="service_level" value="{{ edit_product.service_level if edit_product else '' }}"></div>
+            <div class="col-md-4"><label class="form-label">Need Restock</label><input type="text" class="form-control" name="need_restock" value="{{ edit_product.need_restock if edit_product else 'No' }}" required></div>
+            <div class="col-12"><button class="btn btn-success">Save</button></div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm rounded-4 p-4">
+    <form class="row g-3 mb-3" method="get">
+        <div class="col-md-4"><input type="text" class="form-control" name="search" placeholder="Search product" value="{{ search }}"></div>
+        <div class="col-md-3"><select class="form-select" name="category">
+            <option value="">All categories</option>
+            {% for cat in categories %}<option value="{{ cat }}" {% if category==cat %}selected{% endif %}>{{ cat }}</option>{% endfor %}
+        </select></div>
+        <div class="col-md-3"><select class="form-select" name="supplier">
+            <option value="">All suppliers</option>
+            {% for sup in suppliers %}<option value="{{ sup }}" {% if supplier==sup %}selected{% endif %}>{{ sup }}</option>{% endfor %}
+        </select></div>
+        <div class="col-md-2"><button class="btn btn-outline-primary w-100">Filter</button></div>
+    </form>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr><th>ID</th><th>Product</th><th>Category</th><th>Supplier</th><th>Stock</th><th>Need Restock</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.id }}</td>
+                    <td>{{ product.product_name }}</td>
+                    <td>{{ product.category }}</td>
+                    <td>{{ product.supplier }}</td>
+                    <td>{{ product.current_stock }}</td>
+                    <td>{{ product.need_restock }}</td>
+                    <td>
+                        <a href="{{ url_for('products', edit_id=product.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a href="{{ url_for('delete_product', product_id=product.id) }}" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <nav>
+        <ul class="pagination">
+            {% for p in range(1, total_pages + 1) %}
+            <li class="page-item {% if p == page %}active{% endif %}"><a class="page-link" href="{{ url_for('products', page=p, search=search, category=category, supplier=supplier) }}">{{ p }}</a></li>
+            {% endfor %}
+        </ul>
+    </nav>
+</div>
+{% endblock %}
